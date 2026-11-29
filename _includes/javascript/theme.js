@@ -1,15 +1,13 @@
 // Theme modes. Paper is the default; alternates are blueprint and satellite.
-// Two ways to switch: any [data-theme-set] radio control (nav chips, footer
-// segmented control), or typing a mode's codeword anywhere outside a form
-// field ("blueprint", "satellite" — the original easter-egg path). Modes are
+// Two ways to switch: any [data-theme-set] radio control (footer segmented
+// control), or typing a mode's codeword anywhere outside a form field
+// ("blueprint", "satellite" — the original easter-egg path). Modes are
 // mutually exclusive. The chosen mode persists in localStorage and is
 // restored (before first paint) by the inline script in <head>. With nothing
-// stored, the head script follows the OS: Satellite when it prefers dark,
-// Paper otherwise, without storing anything; this file keeps following OS
-// changes until the visitor picks a mode. It also keeps the controls in sync
-// and animates the switch: a quick top-to-bottom sweep where View
-// Transitions exist, the older cross-fade where they don't, and neither
-// under reduced motion.
+// stored, Paper is always the default regardless of OS color scheme. It also
+// keeps the controls in sync and animates the switch: a quick top-to-bottom
+// sweep where View Transitions exist, the older cross-fade where they don't,
+// and neither under reduced motion.
 (function () {
   var KEY = 'ra-theme';
   var LEGACY_KEY = 'ra-blueprint'; // pre-satellite storage; cleared on write
@@ -126,19 +124,7 @@
   // Keep controls in sync with whatever the head script already applied.
   syncControls();
 
-  // Follow the OS light/dark setting until the visitor picks a mode.
-  var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)');
-  if (dark) {
-    var follow = function () {
-      if (stored()) return;
-      var next = dark.matches ? 'satellite' : 'paper';
-      if (next !== mode()) apply(next, true, false);
-    };
-    if (dark.addEventListener) dark.addEventListener('change', follow);
-    else if (dark.addListener) dark.addListener(follow);
-  }
-
-  // Selector controls (nav chips + footer segmented control).
+  // Selector controls (footer segmented control).
   document.addEventListener('click', function (e) {
     var opt = e.target.closest ? e.target.closest('[data-theme-set]') : null;
     if (!opt) return;
