@@ -80,19 +80,10 @@
     }
 
     a {
-      display: flex;
-      align-items: baseline;
-      gap: var(--space-4);
+      display: block;
       padding: var(--space-3) 0;
       text-decoration: none;
       color: var(--color-text);
-    }
-
-    .nf-index-no {
-      font-family: var(--font-mono);
-      font-size: var(--nf-label-size);
-      letter-spacing: var(--letter-spacing-mono-label);
-      color: var(--color-text-secondary);
     }
 
     .nf-index-title {

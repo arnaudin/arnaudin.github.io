@@ -123,11 +123,6 @@
   transition: opacity 150ms ease-out, visibility 0s linear 150ms;
   pointer-events: none;
 
-  .header-section-num {
-    color: var(--color-accent);
-    margin-right: var(--space-2);
-  }
-
   .sticky-header--fixed &.is-set {
     opacity: 1;
     visibility: visible;

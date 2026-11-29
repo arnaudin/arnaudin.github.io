@@ -19,13 +19,12 @@
   function show(i) {
     if (i === current) return;
     current = i;
-    label.textContent = '';
-    if (i < 0) { label.classList.remove('is-set'); return; }
-    var num = document.createElement('span');
-    num.className = 'header-section-num';
-    num.textContent = (i < 9 ? '0' : '') + (i + 1);
-    label.appendChild(num);
-    label.appendChild(document.createTextNode(heads[i].textContent.trim()));
+    if (i < 0) {
+      label.textContent = '';
+      label.classList.remove('is-set');
+      return;
+    }
+    label.textContent = heads[i].textContent.trim();
     label.classList.add('is-set');
   }
 
