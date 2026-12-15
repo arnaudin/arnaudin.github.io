@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "I Stopped Placing Words and Started Setting Type"
+title: "A Wall of Bands, Typeset Like a Page"
 date: 2026-08-02 09:00:00
 categories: blog
 author: Ryan Arnaudin
