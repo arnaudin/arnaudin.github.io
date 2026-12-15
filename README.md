@@ -51,6 +51,18 @@ GIFs are indexed for dimensions only (no WebP conversion). Templates lazy-load e
 
 The site-wide social-share fallback image lives at `images/site/og-default.png` (1200×630); pages with a `thumbnail` in front matter use that instead. `robots.txt` leaves `/images` crawlable, so link previews work and case-study visuals can show up in image search.
 
+## Fonts
+
+`fonts/inter-var*.woff2` and `fonts/space-grotesk-var.woff2` are trimmed copies of the Google Fonts files kept in `tools/font-sources/`. Inter keeps weights 400–600 only, and both drop OpenType features the site never turns on. The build doesn't touch fonts. After changing the script or the sources, run it by hand and commit what it writes:
+
+```sh
+python3 -m venv /tmp/fontvenv
+/tmp/fontvenv/bin/pip install fonttools brotli
+/tmp/fontvenv/bin/python tools/subset-fonts.py
+```
+
+Rerun it when CSS starts using an Inter weight outside 400–600 (also widen `font-weight` in `_sass/site/base/_fonts.scss`), when CSS turns on another OpenType feature (fractions or `font-feature-settings`), or when the source fonts are replaced. It takes about a minute, writes byte-identical files on a rerun, and refuses to write a font that drifts by more than rounding. IBM Plex Mono is left as downloaded: its license reserves the name "Plex", so a trimmed copy would need renaming.
+
 ## Hero figure
 
 The faint line drawing beside the home hero text is generated, not drawn by hand. Paper and Blueprint show an airfoil in potential flow. Satellite (and the experimental Map mode) show a globe with one orbit pass. It appears only on wide screens, from about 1390px.

@@ -1,6 +1,8 @@
 /* Self-hosted typefaces (latin subsets, variable where available).
  * Space Grotesk — display · Inter — body · IBM Plex Mono — metadata
- * Regenerate via Google Fonts CDN if weights/subsets ever change. */
+ * Inter is trimmed to weights 400–600 by tools/subset-fonts.py. To use a
+ * weight outside that range, widen the range there, rerun it, and widen
+ * font-weight here to match. */
 
 @font-face {
   font-family: "Space Grotesk";
@@ -13,7 +15,7 @@
 @font-face {
   font-family: "Inter";
   src: url("/fonts/inter-var.woff2") format("woff2");
-  font-weight: 100 900;
+  font-weight: 400 600;
   font-style: normal;
   font-display: swap;
 }
@@ -21,7 +23,7 @@
 @font-face {
   font-family: "Inter";
   src: url("/fonts/inter-var-italic.woff2") format("woff2");
-  font-weight: 100 900;
+  font-weight: 400 600;
   font-style: italic;
   font-display: swap;
 }
