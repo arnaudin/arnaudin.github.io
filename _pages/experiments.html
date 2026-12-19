@@ -19,13 +19,30 @@ priority: 0.7
 </section>
 
 <section class="projects-section" aria-labelledby="live-experiments">
-    <div class="section-label-row">
+    <div class="section-label-row section-label-row-with-control">
         <h2 class="section-label" id="live-experiments">Live experiments</h2>
+        {% comment %} Hidden until the script below runs, so a visitor without
+            JavaScript gets the cards in file order (newest first) and no
+            control that does nothing. {% endcomment %}
+        <div class="sort-select" data-sort-control hidden>
+            <span class="sort-select-label" id="experiments-sort-label">Sort</span>
+            <div class="sort-select-options" role="radiogroup" aria-labelledby="experiments-sort-label">
+                <button class="sort-option" type="button" role="radio" aria-checked="true" data-sort="shuffle">Shuffle</button>
+                <button class="sort-option" type="button" role="radio" aria-checked="false" data-sort="newest">Newest</button>
+                <button class="sort-option" type="button" role="radio" aria-checked="false" data-sort="alphabetical">Alphabetical</button>
+            </div>
+        </div>
     </div>
 
-    <div class="projects">
+    <div class="projects" data-sort-list>
         {% for experiment in site.data.experiments %}
-            {% include project-card.html project=experiment eager=forloop.first %}
+            {% include project-card.html project=experiment eager=forloop.first sortable=true %}
         {% endfor %}
     </div>
 </section>
+
+{% comment %} Inline and right after the grid, so the first shuffle happens
+    before the cards paint and nothing visibly jumps. {% endcomment %}
+<script>
+    {% include javascript/experiments-sort.js %}
+</script>
