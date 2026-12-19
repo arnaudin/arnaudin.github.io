@@ -7,8 +7,11 @@
     The card's link lives on the title and stretches over the whole card via
     ::after (see _projects.scss). That's what lets optional card.links — a
     write-up, a repo — sit in the meta row as links of their own; nesting them
-    inside a card-wide <a> would be invalid HTML. {% endcomment %}
-<article class="project-card{% if variant == 'featured' %} project-card-featured{% elsif variant == 'compact' %} project-card-compact{% endif %}">
+    inside a card-wide <a> would be invalid HTML.
+
+    sortable=true adds the data the /experiments/ sort control reads: the
+    card's title and its `date` (YYYY-MM-DD). {% endcomment %}
+<article class="project-card{% if variant == 'featured' %} project-card-featured{% elsif variant == 'compact' %} project-card-compact{% endif %}"{% if include.sortable %} data-sort-title="{{ card.title | escape }}" data-sort-date="{{ card.date | date: '%Y-%m-%d' }}"{% endif %}>
     <div class="project-card-inner">
         <div class="project-card-media">
             {% assign thumb_dims = site.data.image_dims[card.thumbnail] %}

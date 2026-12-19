@@ -5,6 +5,14 @@
 # (relative to /images), time_period. Thumbnails are 4:3 and go through
 # tools/optimize-images.sh like everything else.
 #
+# `date` (YYYY-MM-DD) drives the Newest sort; entries with the same date keep
+# their order in this file. Keep the file in Newest order too, since that is
+# what visitors without JavaScript see (the page shuffles by default). Use the
+# day the card first went live: for a /sites/ app, the day its card or folder
+# landed here; for a Figma plugin, the day Figma approved the Community
+# listing. time_period stays the label shown on the card. Coyote Bail Squad
+# only has a year, so it sits on Jan 1.
+#
 # Optional `links:` adds "learn more" links inline with the date in the card's
 # meta row — a write-up, a repo, whatever else. Each takes a label and a url;
 # omit the key entirely when there's nothing to point at.
@@ -14,6 +22,7 @@
   url: https://www.figma.com/community/plugin/1707656122544155967
   thumbnail: /experiments/topo-maker.jpg
   time_period: December 2026
+  date: 2026-12-18
   links:
     - label: GitHub
       url: https://github.com/arnaudin/topo-maker
@@ -23,6 +32,7 @@
   url: https://www.figma.com/community/plugin/1707611803557862644
   thumbnail: /experiments/warp-type.jpg
   time_period: December 2026
+  date: 2026-12-18
   links:
     - label: GitHub
       url: https://github.com/arnaudin/warp-type
@@ -32,12 +42,14 @@
   url: /sites/countdown/
   thumbnail: /experiments/countdown.jpg
   time_period: September 2026
+  date: 2026-10-01
 
 - title: Slipstream
   description: A wind tunnel for everyday things. Put a cyclist, an umbrella, a van, a tower, or a house in the wind, two ways each, and see which one the air pushes harder. The airflow is solved live on your GPU.
   url: /sites/slipstream/
   thumbnail: /experiments/slipstream.jpg
   time_period: September 2026
+  date: 2026-09-26
   links:
     - label: Read the post
       url: /blog/the-solver-was-the-easy-part/
@@ -47,6 +59,7 @@
   url: /sites/breathe/
   thumbnail: /experiments/breathe.jpg
   time_period: September 2026
+  date: 2026-09-18
   links:
     - label: GitHub
       url: https://github.com/arnaudin/breathe
@@ -56,6 +69,7 @@
   url: /sites/steep/
   thumbnail: /experiments/steep.jpg
   time_period: September 2026
+  date: 2026-09-17
   links:
     - label: GitHub
       url: https://github.com/arnaudin/tea-timer
@@ -65,6 +79,7 @@
   url: /sites/band-cloud/
   thumbnail: /experiments/band-cloud.jpg
   time_period: August 2026
+  date: 2026-08-14
   links:
     - label: Read the post
       url: /blog/word-clouds-are-bad/
@@ -76,3 +91,4 @@
   url: /sites/coyotebailsquad/
   thumbnail: /experiments/coyotebailsquad.jpg
   time_period: 2015
+  date: 2015-01-01
