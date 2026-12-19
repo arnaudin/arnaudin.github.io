@@ -9,6 +9,24 @@
 # meta row — a write-up, a repo, whatever else. Each takes a label and a url;
 # omit the key entirely when there's nothing to point at.
 
+- title: Topo Maker
+  description: A Figma plugin that draws abstract topographic maps as clean vector art. Every elevation band is its own closed path, so you can click any area and recolor it by hand. Colored bands, contour lines, or an outline ready to fill.
+  url: https://www.figma.com/community/plugin/1707656122544155967
+  thumbnail: /experiments/topo-maker.jpg
+  time_period: December 2026
+  links:
+    - label: GitHub
+      url: https://github.com/arnaudin/topo-maker
+
+- title: Warp Type
+  description: A Figma plugin that sets display type onto rippling cloth, in the swollen, hand-drawn register of a 1970s doom-metal sleeve. Every letter comes out as an editable vector you can recolor on its own.
+  url: https://www.figma.com/community/plugin/1707611803557862644
+  thumbnail: /experiments/warp-type.jpg
+  time_period: December 2026
+  links:
+    - label: GitHub
+      url: https://github.com/arnaudin/warp-type
+
 - title: Weekly Countdown
   description: A countdown to a recurring weekly moment, e.g. a token reset. Thursday 3:00 AM by default, or any day and time you set. A skeuomorphic instrument dial leads with percent elapsed and remaining.
   url: /sites/countdown/

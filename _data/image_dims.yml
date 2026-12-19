@@ -69,6 +69,16 @@
   h: 900
   webp: true
   w900: false
+"/experiments/topo-maker.jpg":
+  w: 1200
+  h: 900
+  webp: true
+  w900: false
+"/experiments/warp-type.jpg":
+  w: 1200
+  h: 900
+  webp: true
+  w900: false
 "/posts/airfoil-app/airfoil-app-rendering.png":
   w: 1000
   h: 600
