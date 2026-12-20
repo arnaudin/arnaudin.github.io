@@ -1,7 +1,8 @@
 // Theme modes. Paper is the default; alternates are blueprint and satellite.
 // Two ways to switch: any [data-theme-set] radio control (footer segmented
 // control), or typing a mode's codeword anywhere outside a form field
-// ("blueprint", "satellite" — the original easter-egg path). Modes are
+// ("blueprint", "satellite" — the original easter-egg path; "paper" goes
+// back to the default). Modes are
 // mutually exclusive. The chosen mode persists in localStorage and is
 // restored (before first paint) by the inline script in <head>. With nothing
 // stored, Paper is always the default regardless of OS color scheme. It also
@@ -11,23 +12,28 @@
 (function () {
   var KEY = 'ra-theme';
   var LEGACY_KEY = 'ra-blueprint'; // pre-satellite storage; cleared on write
-  // Codeword doubles as the root class. 'map' is experimental — reachable by
-  // codeword only, with no control in the selector UI yet; syncControls()
-  // simply leaves every radio unchecked while it's active.
-  var MODES = ['blueprint', 'satellite', 'map'];
+  // Codeword doubles as the root class. 'map' is experimental and 'matrix' is
+  // a hidden extra (digital rain, see matrix-rain.js); both are reachable by
+  // codeword only, with no control in the selector UI; syncControls()
+  // simply leaves every radio unchecked while one is active.
+  var MODES = ['blueprint', 'satellite', 'map', 'matrix'];
   // Top-of-page ground per mode, for <meta name="theme-color">. The inline
   // script in _includes/head.html carries the same values; keep them in step.
   var GROUNDS = {
     paper: '#FAF9F7',
     blueprint: '#0A2463',
     satellite: '#000000',
-    map: '#001832'
+    map: '#001832',
+    matrix: '#000000'
   };
+  // Typed codewords: every alternate mode, plus 'paper', which has no root
+  // class (it's the absence of the others) but can still be typed.
+  var CODEWORDS = MODES.concat(['paper']);
   var root = document.documentElement;
   var buf = '';
   var bufMax = 0;
-  for (var i = 0; i < MODES.length; i++) {
-    if (MODES[i].length > bufMax) bufMax = MODES[i].length;
+  for (var i = 0; i < CODEWORDS.length; i++) {
+    if (CODEWORDS[i].length > bufMax) bufMax = CODEWORDS[i].length;
   }
 
   function mode() {
@@ -148,7 +154,8 @@
     setMode(next.getAttribute('data-theme-set'), { animate: true });
   });
 
-  // Keyboard easter eggs: typing a codeword toggles its mode.
+  // Keyboard easter eggs: typing a mode's codeword toggles it (typing it
+  // again goes back to Paper); typing "paper" always goes to Paper.
   document.addEventListener('keydown', function (e) {
     var el = e.target;
     if (el && (el.isContentEditable ||
@@ -157,11 +164,12 @@
     if (e.key == null || e.key.length !== 1 || !/[a-z]/i.test(e.key)) return;
 
     buf = (buf + e.key.toLowerCase()).slice(-bufMax);
-    for (var i = 0; i < MODES.length; i++) {
-      var m = MODES[i];
+    for (var i = 0; i < CODEWORDS.length; i++) {
+      var m = CODEWORDS[i];
       if (buf.slice(-m.length) !== m) continue;
       buf = '';
-      setMode(mode() === m ? 'paper' : m, { animate: true, toast: true });
+      var next = (m !== 'paper' && mode() === m) ? 'paper' : m;
+      setMode(next, { animate: true, toast: true });
       break;
     }
   });

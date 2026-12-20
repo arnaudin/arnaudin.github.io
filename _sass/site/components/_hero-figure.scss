@@ -6,7 +6,8 @@
 //
 // A quiet watermark beside the hero text: linework only. Two SVGs live in the
 // markup and the theme picks one. Paper and Blueprint get an airfoil in
-// potential flow, Satellite and Map get a globe with one orbit pass.
+// potential flow, Satellite and Map get a globe with one orbit pass, and the
+// hidden Matrix mode gets a supersonic bullet with its shock cone.
 //
 // Level, evenly spaced streamlines look like the hero's grid wash, so the
 // airfoil figure does three things to stay distinct from it:
@@ -80,9 +81,21 @@
   overflow: visible;
 }
 
-// Theme switch: airfoil by default, orbit in Satellite and Map.
-.hero-figure-orbit {
+// Theme switch: airfoil by default, orbit in Satellite and Map, bullet in
+// Matrix.
+.hero-figure-orbit,
+.hero-figure-bullet {
   display: none;
+}
+
+:root.matrix {
+  .hero-figure-airfoil {
+    display: none;
+  }
+
+  .hero-figure-bullet {
+    display: block;
+  }
 }
 
 :root.satellite,
@@ -166,5 +179,45 @@
     stroke-width: 1.5;
     stroke-opacity: .62;
     fill: rgba(var(--palette-cobalt-rgb), .08);
+  }
+
+  // Bullet. The bullet and its bow shock carry the accent; the ripples,
+  // tail shock and wake step back. Each ripple's stroke-opacity is set in the
+  // SVG (older wavefronts are fainter), so the group opacity scales them all.
+  .hf-ripple {
+    stroke: var(--color-text-secondary);
+    stroke-width: 1;
+    opacity: .45;
+  }
+
+  .hf-shock {
+    stroke: var(--color-accent);
+    stroke-width: 1.5;
+    opacity: .6;
+  }
+
+  .hf-tail {
+    stroke: var(--color-accent);
+    stroke-width: 1;
+    opacity: .3;
+  }
+
+  .hf-wake {
+    stroke: var(--color-text-secondary);
+    stroke-width: 1;
+    opacity: .35;
+  }
+
+  .hf-bullet {
+    stroke: var(--color-accent);
+    stroke-width: 1.5;
+    stroke-opacity: .85;
+    fill: var(--color-surface);
+  }
+
+  .hf-bullet-detail {
+    stroke: var(--color-accent);
+    stroke-width: 1;
+    opacity: .45;
   }
 }

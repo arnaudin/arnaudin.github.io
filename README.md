@@ -11,7 +11,7 @@ The design is fully custom (2026 redesign): a text-first, editorial layout with 
 - **Typefaces** (self-hosted variable fonts in `fonts/`): [Space Grotesk](https://fonts.google.com/specimen/Space+Grotesk) for display, [Inter](https://rsms.me/inter/) for body, [IBM Plex Mono](https://www.ibm.com/plex/) for metadata/labels.
 - **Libraries**: [Sass](https://sass-lang.com/) (Dart Sass via jekyll-sass-converter 3), [PhotoSwipe](https://photoswipe.com/) for image lightboxes, [Headspace](https://github.com/gdub22/headspace) for the hide-on-scroll header, [Normalize.css](https://github.com/necolas/normalize.css). No client-side frameworks.
 - **Forms**: the contact form posts to [FormKeep](https://formkeep.com/), protected by reCAPTCHA v3 (token fetched at submit time).
-- **Themes**: Paper is the default, with Blueprint (white linework on cobalt paper) and Satellite (dark) as alternates. Switch with the Mode control in the footer, or type `blueprint` or `satellite` anywhere. With no choice stored, the site follows the OS: Satellite in dark mode, Paper otherwise. Each theme is a palette-layer swap in `_sass/site/base/_variables.scss` plus `_blueprint.scss` and `_satellite.scss`.
+- **Themes**: Paper is the default, with Blueprint (white linework on cobalt paper) and Satellite (dark) as alternates. Switch with the Mode control in the footer, or type `blueprint` or `satellite` anywhere (`paper` goes back to the default). With no choice stored, the site follows the OS: Satellite in dark mode, Paper otherwise. Each theme is a palette-layer swap in `_sass/site/base/_variables.scss` plus `_blueprint.scss` and `_satellite.scss`. There's also a hidden Matrix mode with no control: type `matrix` for green-on-black mono type over digital rain (`_matrix.scss`, with the canvas in `_includes/javascript/matrix-rain.js`). Type it again to go back to Paper.
 
 ## Local development
 
@@ -65,7 +65,7 @@ Rerun it when CSS starts using an Inter weight outside 400–600 (also widen `fo
 
 ## Hero figure
 
-The faint line drawing beside the home hero text is generated, not drawn by hand. Paper and Blueprint show an airfoil in potential flow. Satellite (and the experimental Map mode) show a globe with one orbit pass. It appears only on wide screens, from about 1390px.
+The faint line drawing beside the home hero text is generated, not drawn by hand. Paper and Blueprint show an airfoil in potential flow. Satellite (and the experimental Map mode) show a globe with one orbit pass. The hidden Matrix mode shows a bullet at Mach 2.2 with its shock cone and the circular pressure waves that trace it out. It appears only on wide screens, from about 1390px.
 
 To change it, edit `tools/hero-figure.py` and run it from the repo root:
 

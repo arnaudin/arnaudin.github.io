@@ -1,0 +1,87 @@
+// ---------------------------------------------------------------------------
+// Matrix mode — keyboard easter egg (type "matrix" to toggle). Hidden: no
+// control in the selector UI, like Map.
+//
+// Phosphor green on CRT black, with digital rain falling behind the page
+// (the canvas is drawn by _includes/javascript/matrix-rain.js, which starts
+// and stops itself by watching for this class on <html>). Like the other
+// modes it swaps the RAW palette layer, so every semantic role and legacy
+// alias inherits. Two extras the palette can't express: every face goes to
+// IBM Plex Mono, and headings get a faint phosphor glow.
+//
+// The grid wash is switched off (boost 0 zeroes both the hero wash and the
+// memo graph paper): the rain is this theme's texture, and a second pattern
+// under it would only add noise.
+//
+// Contrast on the ground (#000): ink 15.9:1 · headings 19.0:1 ·
+// secondary 9.0:1 · accent 15.3:1 — all WCAG AA. The rain canvas sits at
+// low opacity, and its brightest glyph pixels lift the ground to at most
+// ~#0D2A12, where body ink still clears 12:1.
+// ---------------------------------------------------------------------------
+
+:root.matrix {
+  color-scheme: dark;                // native scrollbars and controls follow
+  --palette-paper: #000000;          // CRT black
+  --palette-paper-rgb: 0, 0, 0;
+  --palette-ink: #B8F5C6;            // pale phosphor body copy
+  --palette-ink-rgb: 184, 245, 198;
+  --palette-gray-strong: #5FC47A;    // secondary text — AA on the ground
+  --palette-gray-mid: #1F6B33;       // borders / decorative linework
+  --palette-cobalt: #00FF41;         // accent = terminal green
+  --palette-cobalt-rgb: 0, 255, 65;
+  --palette-cobalt-deep: #8CFFA8;    // hover / active — brighter on dark
+  --palette-cobalt-wash: #04210C;    // tint surfaces (pull quotes, code)
+
+  // Semantic roles that are hardcoded rather than palette-derived:
+  --color-surface-raised: #020F05;   // memo sheets and cards, a step off black
+  --color-line: rgba(0, 255, 65, .28);
+  --color-line-subtle: rgba(0, 255, 65, .14);
+  --color-redline: #FF8F8F;          // warning red, lifted for the dark ground
+  --grid-wash-boost: 0;
+
+  background-color: #000000;
+}
+
+// Every face goes mono. Much of the type is set from compile-time Sass
+// variables (_typography.scss) rather than the --font-* tokens, so swapping
+// the tokens alone misses body copy and headings; a blanket override is the
+// one rule that reaches all of it. No icon fonts on the site, so nothing
+// breaks. Screen only, so a printout keeps the regular faces.
+@media screen {
+  :root.matrix {
+    --font-display: var(--font-mono);
+    --font-body: var(--font-mono);
+  }
+
+  :root.matrix body,
+  :root.matrix body * {
+    font-family: var(--font-mono) !important;
+  }
+}
+
+:root.matrix h1,
+:root.matrix h2,
+:root.matrix h3,
+:root.matrix h4,
+:root.matrix h5,
+:root.matrix h6 {
+  color: #E3FFE9;
+  text-shadow: 0 0 12px rgba(0, 255, 65, .45);
+}
+
+:root.matrix ::selection {
+  background: #00FF41;
+  color: #000000;
+}
+
+// The rain layer. Inserted by matrix-rain.js only while the mode is on.
+// Fixed and viewport-sized behind everything, like the satellite ground.
+.matrix-rain {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  opacity: .32;
+  pointer-events: none;
+}

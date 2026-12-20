@@ -3,7 +3,7 @@
 
 Run from the repo root:  python3 tools/hero-figure.py
 
-Two inline SVGs, both aria-hidden. CSS picks one per theme. They sit in the
+Three inline SVGs, all aria-hidden. CSS picks one per theme. They sit in the
 home hero as a quiet watermark: linework only, no labels, no motion.
 
 1. Airfoil (Paper, Blueprint). Potential flow past a Joukowski airfoil.
@@ -25,6 +25,20 @@ home hero as a quiet watermark: linework only, no labels, no motion.
    scene footprint on the track.
    A radial mask fades the graticule, track and swath out away from the
    footprint, and a linear mask fades the limb toward the lower right.
+
+3. Bullet (Matrix). A rifle bullet at Mach 2.2, frozen mid-flight, drawn
+   as a shadowgraph Mach diagram. Every point the bullet passes sends out a
+   pressure wave that spreads at the speed of sound, so the wave sent from d
+   behind the shock apex has radius d / M by now. Those circles are the
+   ripples, and the lines they all touch are the Mach cone, half-angle
+   asin(1 / M), about 27 degrees. The bow shock is a hyperbola on those same
+   asymptotes with its vertex just ahead of the tip, since a real shock
+   curves near the nose. A weaker tail shock leaves the wake neck behind the
+   base, and the wake's two shear layers pinch to that neck and then spread
+   with a seeded wobble. The
+   bullet is a tangent-ogive nose, a short bearing surface and a 9 degree
+   boat tail. Older ripples are fainter, and a radial mask fades everything
+   away from the bullet.
 
 Pure Python, no numpy. Output paths are simplified to about 0.3 px.
 """
@@ -330,6 +344,118 @@ def orbit():
 
 
 # ---------------------------------------------------------------------------
+# 3. Bullet at Mach 2.2: Mach-diagram ripples, bow and tail shocks, wake
+# ---------------------------------------------------------------------------
+
+MACH = 2.2
+MU_MACH = math.asin(1 / MACH)          # Mach angle
+TAN_MU = math.tan(MU_MACH)
+AY = H * 0.5                           # flight axis
+NOSE_X = 452.0                         # bullet tip; it flies to the right
+CAL = 28.0                             # caliber in px
+L_NOSE, L_BODY, L_TAIL = 2.0 * CAL, 1.35 * CAL, 0.6 * CAL
+TAIL_ANGLE = math.radians(9.0)
+APEX_X = NOSE_X + 9.0                  # virtual apex the Mach lines meet at
+SHOCK_A = 6.0                          # hyperbola vertex this far behind it
+RIPPLE_STEP = 46.0                     # px of travel between drawn wavefronts
+RIPPLE_N = 11
+
+# Fade-out mask, centered a little behind the bullet so the cone and the
+# ripples read near it and dissolve toward the hero text.
+BUL_FADE_X, BUL_FADE_Y = NOSE_X - 120, AY
+BUL_FADE_RX, BUL_FADE_RY = 400, 250
+
+
+def bullet_outline():
+    r = CAL / 2
+    rho = (r * r + L_NOSE * L_NOSE) / (2 * r)       # tangent-ogive radius
+    top = []
+    for i in range(0, 61):
+        x = L_NOSE * i / 60                          # distance behind tip
+        y = math.sqrt(max(0.0, rho * rho - (L_NOSE - x) ** 2)) + r - rho
+        top.append((x, y))
+    top.append((L_NOSE + L_BODY, r))
+    base_r = r - L_TAIL * math.tan(TAIL_ANGLE)
+    top.append((L_NOSE + L_BODY + L_TAIL, base_r))
+    # Start at the top base corner, run over the nose, end at the bottom base
+    # corner; closing the path draws the base. (Starting at the tip would
+    # make the ends coincide, which the simplifier can't handle.)
+    pts = [(NOSE_X - x, AY - y) for x, y in reversed(top)]
+    pts += [(NOSE_X - x, AY + y) for x, y in top[1:]]
+    # Detail lines: ogive-to-body junction and the cannelure groove.
+    x_j = NOSE_X - L_NOSE
+    x_c = NOSE_X - L_NOSE - 0.55 * L_BODY
+    details = [[(x_j, AY - r), (x_j, AY + r)], [(x_c, AY - r), (x_c, AY + r)]]
+    return pts, details, base_r
+
+
+def bow_shock():
+    """Hyperbola r^2 = tan^2(mu) (u^2 - a^2), u measured back from the apex."""
+    up, down = [], []
+    u_max = 520.0
+    for i in range(0, 401):
+        u = SHOCK_A + (u_max - SHOCK_A) * (i / 400) ** 1.6
+        rr = TAN_MU * math.sqrt(max(0.0, u * u - SHOCK_A * SHOCK_A))
+        up.append((APEX_X - u, AY - rr))
+        down.append((APEX_X - u, AY + rr))
+    return list(reversed(up)) + down[1:]
+
+
+def tail_shock(base_r):
+    """Weaker recompression shock from the wake neck behind the base."""
+    x0 = NOSE_X - (L_NOSE + L_BODY + L_TAIL) - 0.7 * CAL
+    r0 = 0.32 * base_r
+    ang = MU_MACH + math.radians(3)
+    length = 260.0
+    out = []
+    for sgn in (-1, 1):
+        out.append([(x0, AY + sgn * r0),
+                    (x0 - length * math.cos(ang), AY + sgn * (r0 + length * math.sin(ang)))])
+    return out
+
+
+def wake(base_r):
+    """The base wake: shear layers leave the base corners, pinch to the neck
+    where the tail shock starts, then spread slowly and irregularly. The
+    wobble is a sum of incommensurate sines (seeded), growing downstream."""
+    import random
+    rnd = random.Random(11)
+    x_base = NOSE_X - (L_NOSE + L_BODY + L_TAIL)
+    neck_d = 0.7 * CAL
+    r_neck = 0.32 * base_r
+    lines = []
+    for sgn in (-1, 1):
+        waves = [(rnd.uniform(11, 15), rnd.uniform(0, 6.3), 1.0),
+                 (rnd.uniform(23, 29), rnd.uniform(0, 6.3), 1.4),
+                 (rnd.uniform(41, 53), rnd.uniform(0, 6.3), 1.1)]
+        pts = []
+        for i in range(0, 241):
+            d = i * 1.0
+            if d <= neck_d:
+                t = d / neck_d
+                r = base_r + (r_neck - base_r) * (1 - (1 - t) ** 2)
+                wob = 0.0
+            else:
+                e = d - neck_d
+                r = r_neck + e * 0.075
+                grow = min(1.0, e / 60) * (0.5 + e * 0.012)
+                wob = grow * sum(a * math.sin(e / wl * 2 * math.pi + ph)
+                                 for wl, ph, a in waves) / 2.2
+            pts.append((x_base - d, AY + sgn * r + wob))
+        lines.append(pts)
+    return lines
+
+
+def ripples():
+    """Wavefronts sent out from points behind the apex, radius d / M."""
+    out = []
+    for k in range(1, RIPPLE_N + 1):
+        d = k * RIPPLE_STEP
+        out.append((APEX_X - d, AY, d / MACH, k))
+    return out
+
+
+# ---------------------------------------------------------------------------
 # Emit
 # ---------------------------------------------------------------------------
 
@@ -362,11 +488,27 @@ def main():
 <path class="hf-line hf-scene" d="{scene_d}"/>
 </svg>"""
 
+    body_b, details_b, base_r = bullet_outline()
+    rip = "".join(
+        '<circle class="hf-line hf-ripple" cx="%.1f" cy="%.1f" r="%.1f" stroke-opacity="%.2f"/>'
+        % (cx, cy, r, max(0.2, 1 - (k - 1) / RIPPLE_N)) for cx, cy, r, k in ripples())
+    shock_d = path_d(bow_shock(), eps=0.2)
+    tail_paths = "".join(line(path_d(p), "hf-line hf-tail") for p in tail_shock(base_r))
+    wake_paths = "".join(line(path_d(p, eps=0.25), "hf-line hf-wake") for p in wake(base_r))
+    bullet_d = path_d(body_b, closed=True, eps=0.1)
+    detail_paths = "".join(line(path_d(p), "hf-line hf-bullet-detail") for p in details_b)
+    bullet_svg = f"""<svg class="hero-figure-svg hero-figure-bullet" viewBox="0 0 {W} {H}" aria-hidden="true" focusable="false">
+<defs><radialGradient id="hf-bul" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate({BUL_FADE_X:.0f} {BUL_FADE_Y:.0f}) scale({BUL_FADE_RX} {BUL_FADE_RY})"><stop offset="0" stop-color="#fff"/><stop offset=".4" stop-color="#fff" stop-opacity=".85"/><stop offset=".75" stop-color="#fff" stop-opacity=".3"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient><mask id="hf-mask-bullet" maskUnits="userSpaceOnUse" x="-100" y="-100" width="{W + 200}" height="{H + 200}"><rect x="-100" y="-100" width="{W + 200}" height="{H + 200}" fill="url(#hf-bul)"/></mask></defs>
+<g mask="url(#hf-mask-bullet)">{rip}{wake_paths}{tail_paths}<path class="hf-line hf-shock" d="{shock_d}"/></g>
+<path class="hf-line hf-bullet" d="{bullet_d}"/>{detail_paths}
+</svg>"""
+
     html = f"""{{% comment %}} Generated by tools/hero-figure.py. Do not hand edit; rerun the script. {{% endcomment %}}
 <div class="hero-figure" aria-hidden="true">
 <div class="hero-figure-frame">
 {airfoil_svg}
 {orbit_svg}
+{bullet_svg}
 </div>
 </div>
 """

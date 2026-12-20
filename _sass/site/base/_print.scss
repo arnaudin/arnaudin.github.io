@@ -13,11 +13,12 @@
   }
 
   // Force the paper palette even if the visitor printed from an alternate
-  // mode (blueprint, satellite, or map).
+  // mode (blueprint, satellite, map, or matrix).
   :root,
   :root.blueprint,
   :root.satellite,
-  :root.map {
+  :root.map,
+  :root.matrix {
     background: #FFFFFF;
     background-image: none;
     --palette-paper: #FFFFFF;
@@ -41,7 +42,8 @@
   }
 
   // Kill the satellite ground layer so it never prints over the paper reset.
-  :root.satellite body::before {
+  :root.satellite body::before,
+  .matrix-rain {
     display: none;
   }
 
@@ -52,8 +54,15 @@
   :root.map h3,
   :root.map h4,
   :root.map h5,
-  :root.map h6 {
+  :root.map h6,
+  :root.matrix h1,
+  :root.matrix h2,
+  :root.matrix h3,
+  :root.matrix h4,
+  :root.matrix h5,
+  :root.matrix h6 {
     color: #000000;
+    text-shadow: none;
   }
 
   // Chrome (screen chrome, not the browser): navigation, footer, controls

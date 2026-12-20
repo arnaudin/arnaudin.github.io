@@ -1,6 +1,7 @@
 {% include /javascript/headspace.js %}
 {% include /javascript/menu.js %}
 {% include /javascript/theme.js %}
+{% include /javascript/matrix-rain.js %}
 {% include /javascript/header-section.js %}
 
 // Open external links in a new tab (rel guards against tabnabbing). Text
